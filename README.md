@@ -1,88 +1,82 @@
-# Juego del Dinosaurio en FPGA
+# Juego del dinosaurio con procesador MIPS en FPGA
 
-Implementación del clásico juego del dinosaurio de Google Chrome utilizando una arquitectura MIPS sobre una FPGA Spartan-6.
+> Versión del clásico juego del dinosaurio, programada en ensamblador MIPS y llevada a una FPGA Spartan-6 con salida VGA.
 
-El proyecto combina programación en lenguaje ensamblador MIPS, diseño digital en VHDL, control gráfico mediante framebuffer y salida VGA.
+| Materia o contexto | Año | Equipo | Plataforma |
+|---|---|---|---|
+| Sistemas Digitales 2 | 2025 | 2 personas | FPGA Spartan-6 (Mimas V2) |
 
-## Tecnologías utilizadas
+<p align="center">
+  <img src="media/simulacion-mars.jpg" alt="Juego en ejecución en el simulador MARS" width="720">
+</p>
 
-- FPGA Spartan-6
-- MIPS
-- VHDL
-- Lenguaje ensamblador
-- MARS
-- VGA
-- Framebuffer
-- Máquinas de estados
-- Sistemas digitales
+## Descripción
 
-## Funcionamiento
+El proyecto combina programación en ensamblador, arquitectura de procesadores y control de video. La lógica completa del juego se desarrolló y validó en el simulador MARS, y luego se trasladó a un procesador MIPS descrito en VHDL sobre la FPGA.
 
-El juego comienza inicializando la posición del dinosaurio y de tres obstáculos.
+## Características principales
 
-Durante la ejecución:
-
-- Los obstáculos se desplazan de derecha a izquierda.
-- El jugador puede hacer saltar al dinosaurio mediante una tecla.
-- Se simula el efecto de gravedad cuando el dinosaurio se encuentra en el aire.
-- Se verifica continuamente la existencia de colisiones.
-- En caso de colisión, el sistema pasa al estado `Game Over`.
-- El juego puede reiniciarse mediante una nueva entrada del usuario.
+- Tres obstáculos en movimiento, salto y gravedad.
+- Detección de colisiones y pantalla de fin de juego con reinicio.
+- Entrada por teclado y salida gráfica mediante periféricos mapeados en memoria.
+- Framebuffer y controlador VGA con sincronización horizontal y vertical.
 
 ## Arquitectura
 
-El sistema utiliza una arquitectura MIPS que incluye:
+```mermaid
+flowchart LR
+    KEY[Entrada del jugador] --> CPU[Procesador MIPS]
+    ROM[Memoria de instrucciones] --> CPU
+    CPU <--> RAM[Memoria de datos]
+    CPU --> FB[Framebuffer]
+    FB --> VGA[Controlador VGA]
+    VGA --> MON[Monitor]
+```
 
-- Program Counter
-- Instruction Memory
-- Banco de registros
-- ALU
-- Data Memory
-- Unidad de Control
-- Control de entrada
-- Framebuffer
+## Tecnologías
 
-La salida gráfica utiliza memoria VGA y señales de sincronización horizontal y vertical para visualizar el entorno del juego.
+| Área | Herramientas |
+|---|---|
+| Lógica del juego | Ensamblador MIPS, MARS |
+| Diseño digital | VHDL |
+| Hardware | FPGA Spartan-6 (Mimas V2), monitor VGA |
 
-## Simulación
+## Estructura del repositorio
 
-La lógica del juego fue desarrollada y probada inicialmente utilizando MARS.
+```text
+fpga-dinosaur-game/
+├── assembly/dinosaur_game.asm
+├── docs/Project_Report.pdf
+└── media/
+```
 
-Para la simulación gráfica se utilizaron:
+## Puesta en marcha
 
-- Bitmap Display
-- Keyboard and Display MMIO Simulator
+1. Abrir `assembly/dinosaur_game.asm` en MARS.
+2. Conectar la herramienta *Bitmap Display* con unidades de 32 × 32 píxeles, pantalla de 512 × 256 y dirección base `0x10010000 (static data)`.
+3. Conectar *Keyboard and Display MMIO Simulator*.
+4. Ensamblar y ejecutar. La tecla `a` inicia el juego y hace saltar al dinosaurio.
 
-Esto permitió verificar el movimiento del dinosaurio, los obstáculos, los saltos y la detección de colisiones.
+## Resultados
 
-## Implementación en FPGA
+- Juego completo y funcional en simulación.
+- En la FPGA se generó la representación del entorno del juego por salida VGA.
 
-El proyecto fue posteriormente llevado a una FPGA Spartan-6 con salida VGA.
-
-La implementación permitió validar la comunicación entre el procesador MIPS, la memoria gráfica y el controlador VGA.
-
-## Archivos
-
-Código ensamblador:
-
-`assembly/dinosaur_game.asm`
-
+<p align="center">
+  <img src="media/salida-vga.jpg" alt="Salida VGA generada por la FPGA" width="420">
+</p>
 
 ## Documentación
 
-El informe completo del proyecto está disponible aquí:
-
-[Ver informe del proyecto](docs/Project_Report.pdf)
+- [Informe completo del proyecto (PDF)](docs/Project_Report.pdf)
 
 ## Autores
 
-- Victor Curiel
-- Ximena Quenhan
+- Victor Gabriel Curiel Gonzalez
+- Ximena Lujan Quenhan Riveros
 
-Universidad Nacional de Asunción  
-Facultad de Ingeniería  
-Ingeniería Mecatrónica
+Ingeniería Mecatrónica, Facultad de Ingeniería, Universidad Nacional de Asunción (FIUNA).
 
 ## Licencia
 
-Este proyecto está distribuido bajo la licencia MIT.
+Distribuido bajo la licencia [MIT](LICENSE).
